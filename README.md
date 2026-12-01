@@ -1,57 +1,162 @@
-# 🦉 ODecipher
+<h1 align="center">🦉 ODecipher</h1>
+
+<p align="center"><b>Text Sleuth & Cryptanalysis Suite</b><br/>
+37 operations · Base32/64/85 · Morse · hashing · pattern & IOC analysis · Caesar brute-force</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OForensics-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Proprietary-orange?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.1-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OForensics-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.1-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **ODecipher** — Text Sleuth & Cryptanalysis Suite
+<p align="center">
+  <a href="https://github.com/owlsecx/ODecipher/releases/tag/v1.1"><b>⬇️ Download v1.1</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED TESTING ONLY** — Use ODecipher only against data you own or
+> have explicit written permission to analyse. Unauthorised use is illegal.
 
 ---
 
 ## 📌 Overview
 
-ODecipher is a text sleuth and cryptanalysis workbench for pattern detection, encoding experiments, and classical analysis. It bundles many text operations so analysts can reverse, transform, and probe suspicious strings during forensics or CTF work. Aimed at defensive investigation of encoded or obfuscated content.
+> 🔓 **ODecipher is fully open source.** The complete source code is published in
+> this repository under the GNU GPL-3.0. Nothing is hidden: read it, build it, audit it.
+
+ODecipher is a desktop workbench for text forensics and classical cryptanalysis.
+It takes a string — a suspicious blob, a CTF fragment, an encoded token — and
+lets you run 37 operations against it: reverse and case transforms, Base32 /
+Base64 / Base85, URL, hex, binary and Morse encode/decode, MD5 / SHA-1 /
+SHA-256 / SHA-512, Caesar brute-force ranked by English letter frequency,
+string statistics and Shannon entropy, a pattern detector (emails, IPs, URLs,
+hashes, JWTs, private keys) and Index of Coincidence. Every run is logged, and
+the history exports to TXT or JSON. The UI is a dark-themed tkinter desktop
+app, with live input stats and a keyboard shortcut to run (Ctrl+Enter) or
+clear (Ctrl+L).
+
+---
+
+## 💭 Why I built this
+
+Encoded or obfuscated strings show up constantly in forensics and CTF work, and
+the usual response is a pile of one-off commands — `base64 -d`, a hex conversion,
+a Caesar loop, a regex for emails — each in a different tool. I wanted one
+workbench that holds the operations I actually use, shows live entropy and
+stats on the input, brute-forces a Caesar cipher with a real English-frequency
+score, and keeps a history I can export. That is ODecipher.
+
+— Khaled.s.Haddad
 
 ---
 
 ## ✨ Features
 
-- Large set of text operations including reverse and classical transforms
-- Pattern detection aids for suspicious or structured content
-- Cryptanalysis-oriented helpers for encoded and ciphered text
-- Interactive workbench flow for rapid trial-and-error analysis
-- Suited to forensics and CTF string investigation
-- Complements encode/decode chain tools with broader text sleuthing
+- **Desktop workbench** (tkinter) with an OwlSec dark theme
+- **37 operations** across transform, encode/decode, cryptanalysis, hash, clean and analyse
+- **Encode / decode** — Base64, Base32, Base85, URL, hex, binary, Morse
+- **Transforms** — reverse, ROT13, UPPER / lower / Title / Swap / camelCase / snake_case / kebab-case
+- **Caesar brute-force** — all 25 shifts, ranked by English letter-frequency score
+- **Hashing** — MD5, SHA-1, SHA-256, SHA-512, plus a hash identifier
+- **Pattern detector** — emails, IPv4/IPv6, URLs, MD5/SHA-1/SHA-256, Base64, credit cards, phones, JWTs, private keys
+- **String statistics** — char/word/line counts, Shannon entropy, top-10 character frequency
+- **Index of Coincidence** — English vs random / polyalphabetic assessment
+- **Cleaners** — strip whitespace, drop blank or duplicate lines, sort, strip non-printable
+- **Live input stats** — characters, words, lines, entropy
+- **History log** with export to TXT or JSON, plus clipboard paste and copy
+- **Keyboard shortcuts** — Ctrl+Enter to run, Ctrl+L to clear
+- **Built-in reference tab** describing the operations
+- Pure Python standard library (tkinter) — no third-party dependencies
 
 ---
 
 ## ⚙️ Requirements
 
 - **Linux**
-- **No Python installation needed** — runs as a standalone executable
+- From source: Python 3.8+ with tkinter (standard library; on some distributions
+  install the `python3-tk` package)
+- No third-party Python packages
+
+---
+
+## 📥 Install / Download
+
+**Prebuilt Linux x86-64 binary** — download `ODecipher` from the
+[v1.1 release](https://github.com/owlsecx/ODecipher/releases/tag/v1.1):
+
+```bash
+chmod +x ODecipher
+./ODecipher
+```
+
+**From source:**
+
+```bash
+git clone https://github.com/owlsecx/ODecipher.git
+cd ODecipher
+pip install .          # installs the `ODecipher` command
+# or run it without installing:
+python3 -m odecipher
+```
 
 ---
 
 ## 🚀 Usage
 
-```bash
-./ODecipher
-./ODecipher --help
+Launch `ODecipher` to open the desktop workbench. Paste or type text in the
+input pane, pick an operation from the list (or a Quick Group), and press
+**Run** (or Ctrl+Enter). Output appears in the pane below; Swap exchanges
+input and output so you can chain operations. The Caesar tab ranks every
+shift; History keeps the session and can be exported as JSON or TXT.
+
+---
+
+## 🗂️ Project layout
+
 ```
+odecipher/
+  cli.py          entry point
+  gui.py          desktop workbench (tkinter)
+  engine.py       analysis engine (encode, hash, Caesar, patterns, …)
+  operations.py   operation groups and dispatch map
+  patterns.py     regex patterns (email, IP, URL, hash, JWT, …)
+  morse.py        Morse encode / decode tables
+  freq.py         English letter frequencies (Caesar scoring)
+  hashsigs.py     hash length signatures
+  palette.py      colours and fonts
+  constants.py    tool name, version, about text
+```
+
+---
+
+## 🔍 Transparency
+
+ODecipher is fully open source: the complete code is in this repository, so you
+can read exactly what it does. **No telemetry, no analytics, no licence
+check-in.** It only processes the text you give it, on your machine — it never
+contacts the network. Verify it yourself — read `engine.py` and `gui.py`.
+
+Release signing, GPL compliance and vulnerability reporting:
+[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+
+---
+
+## 🤝 Feedback
+
+Found a bug or have an idea? Open an
+[issue](https://github.com/owlsecx/ODecipher/issues). Pull requests are welcome.
 
 ---
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
+ODecipher is part of the **OwlSec Toolkit**: 275+ original security and privacy
+tools, shipped in [Owl OS](https://github.com/owlsecx/owl-os).
 
 🔗 [owlsec.org](https://owlsec.org)
 
@@ -59,31 +164,6 @@ This tool is part of the **OwlSec** suite — a collection of 275+ security and 
 
 ## ©️ License
 
-Proprietary — © 2026 Owlsec LLC. All rights reserved.
+© 2026 Khaled.s.Haddad / Owlsec LLC
 
-*Tools are distributed as pre-built executables. Source code is proprietary.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is closed-source. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./ODecipher --help   # watch every network call
-firejail --net=none ./ODecipher --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+Released under the [GNU General Public License v3.0](LICENSE).

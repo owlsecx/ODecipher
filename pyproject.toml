@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odecipher"
+version = "1.1"
+description = "Text sleuth and cryptanalysis workbench: 37 operations including Base32/64/85, Morse, hashing, pattern/IOC analysis and Caesar brute-force, with history export to TXT/JSON"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "Khaled.s.Haddad" }]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+ODecipher = "odecipher.cli:main"
+
+[tool.setuptools]
+packages = ["odecipher"]
