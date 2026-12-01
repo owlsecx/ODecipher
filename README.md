@@ -1,7 +1,7 @@
 <h1 align="center">🦉 ODecipher</h1>
 
 <p align="center"><b>Text Sleuth & Cryptanalysis Suite</b><br/>
-37 operations · Base32/64/85 · Morse · hashing · pattern & IOC analysis · Caesar brute-force</p>
+38 operations · Base32/64/85 · Atbash · Morse · hashing · pattern & IOC analysis · Caesar brute-force</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
@@ -9,11 +9,11 @@
   <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
-  <img src="https://img.shields.io/badge/Version-1.1-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.1.1-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/ODecipher/releases/tag/v1.1"><b>⬇️ Download v1.1</b></a> ·
+  <a href="https://github.com/owlsecx/ODecipher/releases/tag/v1.1.1"><b>⬇️ Download v1.1.1</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -31,7 +31,7 @@
 
 ODecipher is a desktop workbench for text forensics and classical cryptanalysis.
 It takes a string — a suspicious blob, a CTF fragment, an encoded token — and
-lets you run 37 operations against it: reverse and case transforms, Base32 /
+lets you run 38 operations against it: reverse, ROT13, Atbash and case transforms, Base32 /
 Base64 / Base85, URL, hex, binary and Morse encode/decode, MD5 / SHA-1 /
 SHA-256 / SHA-512, Caesar brute-force ranked by English letter frequency,
 string statistics and Shannon entropy, a pattern detector (emails, IPs, URLs,
@@ -58,9 +58,9 @@ score, and keeps a history I can export. That is ODecipher.
 ## ✨ Features
 
 - **Desktop workbench** (tkinter) with an OwlSec dark theme
-- **37 operations** across transform, encode/decode, cryptanalysis, hash, clean and analyse
+- **38 operations** across transform, encode/decode, cryptanalysis, hash, clean and analyse
 - **Encode / decode** — Base64, Base32, Base85, URL, hex, binary, Morse
-- **Transforms** — reverse, ROT13, UPPER / lower / Title / Swap / camelCase / snake_case / kebab-case
+- **Transforms** — reverse, ROT13, Atbash, UPPER / lower / Title / Swap / camelCase / snake_case / kebab-case
 - **Caesar brute-force** — all 25 shifts, ranked by English letter-frequency score
 - **Hashing** — MD5, SHA-1, SHA-256, SHA-512, plus a hash identifier
 - **Pattern detector** — emails, IPv4/IPv6, URLs, MD5/SHA-1/SHA-256, Base64, credit cards, phones, JWTs, private keys
@@ -87,7 +87,7 @@ score, and keeps a history I can export. That is ODecipher.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `ODecipher` from the
-[v1.1 release](https://github.com/owlsecx/ODecipher/releases/tag/v1.1):
+[v1.1.1 release](https://github.com/owlsecx/ODecipher/releases/tag/v1.1.1):
 
 ```bash
 chmod +x ODecipher

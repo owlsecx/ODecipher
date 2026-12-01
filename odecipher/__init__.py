@@ -4,7 +4,7 @@
 #  Purpose   : Text analysis, pattern detection, cryptanalysis
 #  Developer : khaled.s.haddad
 #  Website   : owlsec.org
-#  Version   : v1.1
+#  Version   : v1.1.1
 #  Year      : 2026
 # ============================================================
 #
