@@ -10,6 +10,7 @@ GROUPS: List[Tuple[str, List[Tuple[str, str]]]] = [
     ("TRANSFORM", [
         ("Reverse Text",          "reverse"),
         ("ROT13",                 "rot13"),
+        ("Atbash",                "atbash"),
         ("UPPER case",            "case_UPPER"),
         ("lower case",            "case_lower"),
         ("Title Case",            "case_Title"),

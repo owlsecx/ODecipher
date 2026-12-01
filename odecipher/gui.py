@@ -331,6 +331,7 @@ class OSltGUI(tk.Tk):
             "TRANSFORM":     [
                 ("Reverse Text",   "Flip the entire text backwards."),
                 ("ROT13",          "Shift each letter 13 positions (symmetric)."),
+                ("Atbash",         "Map each letter to its reverse-alphabet counterpart (A↔Z)."),
                 ("Case variants",  "UPPER / lower / Title / Swap / camelCase / snake_case / kebab-case"),
             ],
             "ENCODE/DECODE": [
