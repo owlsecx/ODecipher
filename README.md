@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/ODecipher/releases/tag/v1.1.1"><b>⬇️ Download v1.1.1</b></a> ·
+  <a href="https://github.com/owlsecx/ODecipher/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -87,7 +87,7 @@ score, and keeps a history I can export. That is ODecipher.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `ODecipher` from the
-[v1.1.1 release](https://github.com/owlsecx/ODecipher/releases/tag/v1.1.1):
+[v1.0 release](https://github.com/owlsecx/ODecipher/releases/tag/v1.0):
 
 ```bash
 chmod +x ODecipher
