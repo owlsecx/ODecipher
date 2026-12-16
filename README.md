@@ -19,8 +19,7 @@
 
 ---
 
-> ⚠️ **AUTHORISED TESTING ONLY** — Use ODecipher only against data you own or
-> have explicit written permission to analyse. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY** — Use ODecipher only against data you own or have explicit written permission to analyse. Unauthorised use is illegal.
 
 ---
 
