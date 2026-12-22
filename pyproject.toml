@@ -8,7 +8,7 @@ version = "1.0"
 description = "Text sleuth and cryptanalysis workbench: 38 operations including Base32/64/85, Atbash, Morse, hashing, pattern/IOC analysis and Caesar brute-force, with history export to TXT/JSON"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "Khaled.s.Haddad" }]
 
 [project.urls]
