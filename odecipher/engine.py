@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .hashsigs import HASH_SIGS
 import base64
 import codecs
 import hashlib
@@ -8,9 +9,9 @@ import re
 import urllib.parse
 from typing import List, Tuple
 
-from .freq import EN_FREQ
+from .freq import EN_FREQ, EN_PAIRS
 from .morse import MORSE_DEC, MORSE_ENC
-from .patterns import PATTERNS
+from .patterns import CHECKS, PATTERNS
 
 # ═══════════════════════════════════════════════════════════════
 #  ANALYSIS ENGINE
@@ -28,17 +29,18 @@ class SleuthEngine:
     @staticmethod
     def caesar_score(text: str) -> float:
         """Score how English-like a text is (higher = more English)."""
-        letters = [c.upper() for c in text if c.isalpha()]
+        letters = [c for c in text.upper() if "A" <= c <= "Z"]
         if not letters:
             return 0.0
-        total = len(letters)
-        return sum(EN_FREQ.get(c, 0) * letters.count(c) / total for c in EN_FREQ)
+        single = sum(math.log(EN_FREQ[c]) for c in letters) / len(letters)
+        pairs = [a + b for word in text.lower().split() for a, b in zip(word, word[1:])]
+        return single + sum(EN_PAIRS.get(p, 0.0) for p in pairs) / max(1, len(pairs))
 
     @staticmethod
     def caesar_shift(text: str, shift: int) -> str:
         result = []
         for ch in text:
-            if ch.isalpha():
+            if ch.isascii() and ch.isalpha():       # other alphabets stay as they are
                 base = ord('a') if ch.islower() else ord('A')
                 result.append(chr((ord(ch) - base + shift) % 26 + base))
             else:
@@ -55,13 +57,13 @@ class SleuthEngine:
 
     @staticmethod
     def b64_decode(text: str) -> str:
-        text = text.strip().replace(' ', '').replace('\n', '')
+        text = ''.join(text.split()).translate(str.maketrans('-_', '+/')).rstrip('=')   # also the URL-safe form
         # Fix padding
         missing = len(text) % 4
         if missing:
             text += '=' * (4 - missing)
         try:
-            return base64.b64decode(text).decode('utf-8', errors='replace')
+            return base64.b64decode(text, validate=True).decode('utf-8', errors='replace')
         except Exception as e:
             raise ValueError(f"Invalid Base64 input: {e}")
 
@@ -83,7 +85,7 @@ class SleuthEngine:
 
     @staticmethod
     def hex_decode(text: str) -> str:
-        cleaned = text.replace(' ', '').replace('\n', '').replace('0x', '').replace('\\x', '')
+        cleaned = re.sub(r'(?i)\b0x|\\x|[\s,:;]+', '', text)
         try:
             return bytes.fromhex(cleaned).decode('utf-8', errors='replace')
         except ValueError as e:
@@ -187,7 +189,7 @@ class SleuthEngine:
         lines = ["Pattern detection results:\n"]
         any_found = False
         for name, pattern in PATTERNS.items():
-            matches = pattern.findall(text)
+            matches = [m for m in pattern.findall(text) if name not in CHECKS or CHECKS[name](m)]
             if matches:
                 any_found = True
                 unique_m = list(dict.fromkeys(matches))
@@ -213,8 +215,7 @@ class SleuthEngine:
         lines.append(f"Hex-only chars : {'Yes' if is_hex else 'No'}")
         matched = False
         if is_hex:
-            for ln, name in [(32, "MD5"), (40, "SHA-1"), (56, "SHA-224"),
-                              (64, "SHA-256"), (96, "SHA-384"), (128, "SHA-512")]:
+            for ln, name in HASH_SIGS:
                 if len(text) == ln:
                     lines.append(f"Possible type  : {name}")
                     matched = True
@@ -224,9 +225,11 @@ class SleuthEngine:
         if text.startswith('$6$'):
             lines.append("Possible type  : SHA-512 crypt (Linux shadow)")
             matched = True
-        if text.startswith('$y$') or text.startswith('$5$'):
-            lines.append("Possible type  : yescrypt / SHA-256 crypt")
-            matched = True
+        for start, name in [("$y$", "yescrypt (Linux shadow)"), ("$5$", "SHA-256 crypt (Linux shadow)"),
+                            ("$1$", "MD5 crypt (Linux shadow)"), ("$argon2", "Argon2")]:
+            if text.startswith(start):
+                lines.append("Possible type  : " + name)
+                matched = True
         if not matched:
             if not is_hex and len(text) < 20:
                 lines.append("Likely         : Plaintext or short hash")
@@ -252,7 +255,11 @@ class SleuthEngine:
 
     @staticmethod
     def b32_decode(text: str) -> str:
-        return base64.b32decode(text.strip().encode()).decode("utf-8", "replace")
+        text = "".join(text.split()).upper().rstrip("=")
+        try:
+            return base64.b32decode(text + "=" * (-len(text) % 8)).decode("utf-8", "replace")
+        except ValueError as e:
+            raise ValueError(f"Invalid Base32 input: {e}")
 
     @staticmethod
     def b85_encode(text: str) -> str:
@@ -264,7 +271,7 @@ class SleuthEngine:
 
     @staticmethod
     def hash_sha512(text: str) -> str:
-        return hashlib.sha512(text.encode("utf-8")).hexdigest()
+        return "SHA-512:\n" + hashlib.sha512(text.encode("utf-8")).hexdigest()
 
     @staticmethod
     def index_of_coincidence(text: str) -> str:

@@ -4,24 +4,28 @@
 38 operations · Base32/64/85 · Atbash · Morse · hashing · pattern & IOC analysis · Caesar brute-force</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000" alt="Platform Linux"/>
-  <img src="https://img.shields.io/badge/Category-OForensics-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OForensics"/>
-  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
-  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OForensics-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/ODecipher/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/ODecipher/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use ODecipher only against data you own or have explicit written permission to analyse. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED TESTING ONLY** — Use ODecipher only against data you own or
+> have explicit written permission to analyse. Unauthorised use is illegal.
 
 ---
+
+> ⚠️ **AUTHORISED USE ONLY** — Use only on systems and data you own or have
+> explicit written permission to assess. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -67,7 +71,7 @@ score, and keeps a history I can export. That is ODecipher.
 - **Index of Coincidence** — English vs random / polyalphabetic assessment
 - **Cleaners** — strip whitespace, drop blank or duplicate lines, sort, strip non-printable
 - **Live input stats** — characters, words, lines, entropy
-- **History log** with export to TXT or JSON, plus clipboard paste and copy
+- **History log** with export to TXT, JSON or a self-contained HTML page, plus clipboard paste and copy
 - **Keyboard shortcuts** — Ctrl+Enter to run, Ctrl+L to clear
 - **Built-in reference tab** describing the operations
 - Pure Python standard library (tkinter) — no third-party dependencies
@@ -86,7 +90,7 @@ score, and keeps a history I can export. That is ODecipher.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `ODecipher` from the
-[v1.0 release](https://github.com/owlsecx/ODecipher/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/ODecipher/releases/tag/v2.0.0):
 
 ```bash
 chmod +x ODecipher
@@ -107,11 +111,16 @@ python3 -m odecipher
 
 ## 🚀 Usage
 
+```bash
+ODecipher              # opens the window (needs a desktop session)
+ODecipher --version
+```
+
 Launch `ODecipher` to open the desktop workbench. Paste or type text in the
 input pane, pick an operation from the list (or a Quick Group), and press
 **Run** (or Ctrl+Enter). Output appears in the pane below; Swap exchanges
 input and output so you can chain operations. The Caesar tab ranks every
-shift; History keeps the session and can be exported as JSON or TXT.
+shift; History keeps the session and can be exported as JSON, TXT or HTML.
 
 ---
 
@@ -127,6 +136,8 @@ odecipher/
   morse.py        Morse encode / decode tables
   freq.py         English letter frequencies (Caesar scoring)
   hashsigs.py     hash length signatures
+  htmlkit.py      # the look of HTML reports
+  report.py       # the history as a page
   palette.py      colours and fonts
   constants.py    tool name, version, about text
 ```

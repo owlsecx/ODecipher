@@ -9,3 +9,8 @@ EN_FREQ = {
     'P':1.93,'B':1.49,'V':0.98,'K':0.77,'J':0.15,'X':0.15,
     'Q':0.10,'Z':0.07,
 }
+
+# the most common pairs of letters, most common first
+EN_PAIRS = {pair: 1.6 * (1 - i / 60) for i, pair in enumerate(
+    "th he in er an re on at en nd ti es or te of ed is it al ar st to nt ng se ha as ou io le "
+    "ve co me de hi ri ro ic ne ea ra ce li ch ll be ma si om ur".split())}

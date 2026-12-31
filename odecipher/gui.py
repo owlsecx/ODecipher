@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .report import history_page
 import json
 import tkinter as tk
 from datetime import datetime
@@ -158,6 +159,7 @@ class OSltGUI(tk.Tk):
         exp.pack(fill="x", padx=12, pady=2)
         self._make_btn(exp, "💾  Export JSON",    DM, self._exp_json).pack(fill="x", pady=2)
         self._make_btn(exp, "💾  Export TXT",     DM, self._exp_txt).pack(fill="x", pady=2)
+        self._make_btn(exp, "💾  Export HTML",    DM, self._exp_html).pack(fill="x", pady=2)
         self._make_btn(exp, "🗑   Clear History",  OR, self._clear_hist).pack(fill="x", pady=2)
 
     # ── MAIN ─────────────────────────────────────────────────
@@ -520,7 +522,7 @@ class OSltGUI(tk.Tk):
             results = E.caesar_brute(inp)
             self._populate_caesar(results)
             best = results[0]
-            return f"Best guess (shift {best[0]}, score {best[2]:.2f}):\n{best[1]}"
+            return f"Best guess (key {26 - best[0]}, shifted back; score {best[2]:.2f}):\n{best[1]}"
         if key.startswith("case_"):
             return E.case_transform(inp, key[5:])
         if key.startswith("clean_"):
@@ -533,13 +535,13 @@ class OSltGUI(tk.Tk):
         self._caesar_area.delete("1.0", "end")
         self._caesar_area.insert(
             "end",
-            "Caesar brute-force — ranked by English likelihood\n\n",
+            "Caesar brute-force — ranked by English likelihood\n(key 3 means: the text was shifted 3 letters forward)\n\n",
             "shift")
         self._best_caesar = results[0][1] if results else None
         for i, (shift, text, score) in enumerate(results):
             tag    = "best" if i == 0 else "shift"
             prefix = "★ BEST  " if i == 0 else "        "
-            self._caesar_area.insert("end", f"  {prefix}Shift {shift:>2}:  ", tag)
+            self._caesar_area.insert("end", f"  {prefix}Key {26 - shift:>2}:  ", tag)
             self._caesar_area.insert("end", text, "text")
             self._caesar_area.insert("end", f"   (score {score:.2f})\n", "score")
         self._caesar_area.config(state="disabled")
@@ -627,12 +629,31 @@ class OSltGUI(tk.Tk):
             initialfile=f"odecipher_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
         if not fn:
             return
-        with open(fn, "w", encoding="utf-8") as f:
-            json.dump({"tool": TOOL_NAME, "version": VERSION,
-                        "dev": DEV, "site": SITE,
-                        "exported": datetime.now().isoformat(),
-                        "records": self._history}, f, indent=2, ensure_ascii=False)
+        self._write(fn, json.dumps({"tool": TOOL_NAME, "version": VERSION,
+                                    "dev": DEV, "site": SITE,
+                                    "exported": datetime.now().isoformat(),
+                                    "records": self._history}, indent=2, ensure_ascii=False))
+
+    def _write(self, fn: str, text: str):
+        try:
+            with open(fn, "w", encoding="utf-8", errors="backslashreplace") as f:
+                f.write(text)
+        except OSError as e:
+            self._set_status(f"Not saved: {e.strerror or e}", RD)
+            messagebox.showerror(TOOL_NAME, f"Not saved: {e}")
+            return
         self._set_status(f"Exported → {fn}", GR)
+
+    def _exp_html(self):
+        if not self._history:
+            messagebox.showinfo(TOOL_NAME, "No history to export.")
+            return
+        fn = filedialog.asksaveasfilename(
+            defaultextension=".html",
+            filetypes=[("HTML", "*.html")],
+            initialfile=f"odecipher_{datetime.now().strftime('%Y%m%d_%H%M%S')}.html")
+        if fn:
+            self._write(fn, history_page(self._history))
 
     def _exp_txt(self):
         if not self._history:
@@ -644,13 +665,8 @@ class OSltGUI(tk.Tk):
             initialfile=f"odecipher_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt")
         if not fn:
             return
-        with open(fn, "w", encoding="utf-8") as f:
-            f.write(f"{TOOL_NAME} {VERSION}  —  {DEV}  ·  {SITE}\n{'=' * 70}\n\n")
-            for r in self._history:
-                f.write(f"[{r['ts']}]  {r['op']}\n"
-                        f"Input  : {r['input']}\n"
-                        f"Output : {r['output']}\n\n")
-        self._set_status(f"Exported → {fn}", GR)
+        self._write(fn, f"{TOOL_NAME} {VERSION}  —  {DEV}  ·  {SITE}\n{'=' * 70}\n\n" + "".join(
+            f"[{r['ts']}]  {r['op']}\nInput  : {r['input']}\nOutput : {r['output']}\n\n" for r in self._history))
 
     def _clear_hist(self):
         self._history.clear()
